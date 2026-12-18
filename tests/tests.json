@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Record, validate and retain a transaction",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "no-login anonymous access",
+      "add transaction form",
+      "required-field validation",
+      "positive amount validation",
+      "valid calendar date validation",
+      "localStorage persistence",
+      "newest-first transaction history",
+      "dashboard totals",
+      "category spending chart",
+      "date-based savings alert",
+      "category-share alert"
+    ],
+    "description": "Verifies the primary student money-tracking workflow works without an account and stores valid entries in the browser.",
+    "steps": [
+      "Open the live app in a private/incognito window without signing in",
+      "Try to save a transaction with an empty amount and verify validation blocks it",
+      "Add an expense dated today for ₹25 with category Food & snacks and note Test snack",
+      "Verify the transaction, balance, spending chart and smart insights update",
+      "Refresh the page and verify the entry remains visible"
+    ],
+    "expected": "The app opens without login, rejects invalid input, shows updated dashboard calculations and retains the valid transaction after refresh."
+  },
+  {
+    "name": "Edit, delete, search and sort transaction history",
+    "viewport": "desktop",
+    "covers": [
+      "edit transaction",
+      "delete transaction with confirmation",
+      "search by note or category",
+      "category filtering",
+      "date filtering",
+      "newest-first ordering",
+      "immediate dashboard recalculation"
+    ],
+    "description": "Checks transaction maintenance and discovery tools, including updated totals after changes.",
+    "steps": [
+      "Add two fictional transactions on different dates",
+      "Search for one note and verify only matching results appear",
+      "Filter by category and choose a transaction date",
+      "Edit the matching transaction amount and save",
+      "Delete the edited transaction and confirm deletion"
+    ],
+    "expected": "Search and filters narrow the history correctly, edits and deletions are reflected immediately, and the remaining history is ordered newest first."
+  },
+  {
+    "name": "Set and track a dated savings goal",
+    "viewport": "mobile",
+    "covers": [
+      "set savings goal",
+      "target amount validation",
+      "target date validation",
+      "empty achieved amount default",
+      "visible Due date label",
+      "progress bar and percentage",
+      "daily savings calculation",
+      "responsive phone layout"
+    ],
+    "description": "Verifies the goal form and date-driven progress calculations on a small phone screen.",
+    "steps": [
+      "Open the app at a 375px-wide phone viewport",
+      "Open the savings goal editor and verify the already-saved amount starts empty, then enter a goal name, positive target amount, achieved amount if applicable and future due date using the visible Due date label",
+      "Save the goal and verify its progress display",
+      "Add income and expenses that change the available balance",
+      "Verify the progress and daily savings alert recalculate"
+    ],
+    "expected": "The goal is saved, the progress indicator and daily savings amount update from transaction data, and the layout remains usable on a phone."
+  },
+  {
+    "name": "Use optional tools and recover a local backup",
+    "viewport": "mobile",
+    "covers": [
+      "monthly budget",
+      "category budget limits",
+      "six-month analytics",
+      "transaction calendar",
+      "recurring transactions",
+      "dark mode",
+      "CSV export",
+      "JSON backup and restore",
+      "sample fictional data"
+    ],
+    "description": "Checks the extra money-management tools and data portability without an account or backend.",
+    "steps": [
+      "Set a monthly budget and a category spending limit",
+      "Review six-month analytics and select a date in the transaction calendar",
+      "Create a recurring entry and apply a due entry",
+      "Toggle dark mode and export transactions as CSV",
+      "Download a JSON backup, restore it and verify saved records remain available"
+    ],
+    "expected": "Optional tools operate using browser data, exports are generated, the JSON backup can restore data, and sample content contains fictional details only."
+  }
+]
